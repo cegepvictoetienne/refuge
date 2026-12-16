@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    volumes:
+      # Base SQLite montée depuis l'hôte (régénérée par prepare_db.py)
+      - ./app.db:/app/app.db
+    expose:
+      - "5000"
+
+  web:
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx:/etc/nginx/conf.d:ro
+      - ./site/photos:/usr/share/nginx/html/photos:ro
