@@ -5,6 +5,7 @@ from pathlib import Path
 
 src = Path("./photos")
 dst = Path("./site/photos")
+dst_db = Path("./site/app.db")
 
 especes = ["Chien", "Chat"]
 
@@ -65,9 +66,11 @@ activites = [
     ("Brosser le chat", 15, "Chat"),
     ("Jouer avec le chat", 30, "Chat"),
     ("Flatter le chat", 30, "Chat"),
+    ("Tailler les griffes", 30, "Chat"),
     ("Prendre une marche", 60, "Chien"),
     ("Lancer la balle", 30, "Chien"),
     ("Laver le chien", 60, "Chien"),
+    ("Tailler les griffes", 30, "Chien"),
 ]
 
 def creerTables(conn):
@@ -147,7 +150,7 @@ def creerAnimal(conn, id, nom, race, annee_naissance):
 
 
 def main():
-    conn = sqlite3.connect("app.db", detect_types=sqlite3.PARSE_DECLTYPES)
+    conn = sqlite3.connect(dst_db, detect_types=sqlite3.PARSE_DECLTYPES)
 
     # Faire le ménage avant de commencer 
     if dst.exists():

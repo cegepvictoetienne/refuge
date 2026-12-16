@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     volumes:
       # Base SQLite montée depuis l'hôte (régénérée par prepare_db.py)
-      - ./app.db:/app/app.db
+      - ./site/app.db:/app/app.db
     expose:
       - "5000"
 
