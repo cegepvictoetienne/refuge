@@ -4,8 +4,8 @@ import shutil
 from pathlib import Path
 
 src = Path("./photos")
-dst = Path("./site/photos")
-dst_db = Path("./site/app.db")
+dst = Path("../site/photos")
+dst_db = Path("../site/app.db")
 
 especes = ["Chien", "Chat"]
 
