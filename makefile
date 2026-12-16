@@ -6,8 +6,9 @@ VENV        := venv
 VENV_BIN    := $(VENV)/bin
 SITE_DIR    := site
 SRC         := src
+BRUNO_DIR   := tests
 
-.PHONY: help install build serve clean pre-build rebuild deploy
+.PHONY: help install build serve clean pre-build rebuild deploy bruno
 
 
 help:
@@ -18,6 +19,7 @@ help:
 	@echo "  make run         - Démarre le site"
 	@echo "  make stop        - Arrête le site"
 	@echo "  make rebuild     - clean + build"
+	@echo "  make bruno       - Ouvre Bruno avec la collection $(BRUNO_DIR)/"
 
 # --- Installation ---
 $(VENV)/bin/activate:
@@ -49,6 +51,19 @@ run:
 stop: 
 	@echo "==> Stop Docker Compose"
 	docker compose down
+
+# --- Bruno (tests d'API) ---
+bruno:
+ifeq ($(OS),Windows_NT)
+# Bruno ignore les dossiers passés en argument sous Windows : on le lance via son
+# protocole bruno://, et il rouvre les collections déjà ouvertes auparavant.
+	@echo "Premiere utilisation : dans Bruno, Open Collection puis $(CURDIR)/$(BRUNO_DIR)"
+	@powershell -NoProfile -Command "Start-Process 'bruno://app'"
+else
+# Bruno n'accepte un dossier qu'une fois sa fenêtre prête, d'où l'attente au démarrage.
+	@pgrep -x Bruno >/dev/null || { open -a Bruno && sleep 5; }
+	@open -a Bruno "$(CURDIR)/$(BRUNO_DIR)"
+endif
 
 # --- Nettoyage ---
 clean:
